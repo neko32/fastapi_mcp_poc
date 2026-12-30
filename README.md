@@ -63,6 +63,10 @@ Requires [uv](https://docs.astral.sh/uv/). Windows: use the `.ps1` scripts. Linu
 - FastMCP masks exceptions other than `ToolError` as "Error calling tool". Raise `ToolError` for messages clients may see.
 - The MCP endpoint is stateless Streamable HTTP: one `POST /mcp` with `tools/call` is enough, no handshake.
 
+## Responsible use
+
+`app_vulnerable` and `attacks/` are here so you can reproduce the findings and check your own apps for the same misconfiguration. Use them only against systems you own or are explicitly authorized to test. The attack script refuses non-loopback targets, and the vulnerable app should only ever listen on `127.0.0.1`.
+
 ## Project layout
 
 ```

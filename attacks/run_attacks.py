@@ -6,6 +6,10 @@ Usage (start the app on 127.0.0.1:8000 first):
     uv run python attacks/run_attacks.py --target secure --no-proxy
 
 Only loopback targets are allowed: this script is for the POC's own demo service.
+
+RESPONSIBLE USE: run this only against systems you own or are explicitly authorized
+to test. It exists to reproduce the findings in docs/pentest-report.md and to check
+your own FastAPI apps for the same misconfiguration.
 """
 
 import argparse

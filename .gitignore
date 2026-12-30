@@ -223,7 +223,7 @@ __marimo__/
 .streamlit/secrets.toml
 
 # ---- project specific
-CLAUDE.local.md
+*.local.md
 .claude/
 .ruff_cache/
 linkedin-post-draft.md
