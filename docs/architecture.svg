@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c82828"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#188048"/>
+    </marker>
+    <style>
+      .t { font-size: 20px; fill: #1e2228; }
+      .s { font-size: 16px; fill: #4b5563; }
+      .c { font-family: Consolas, Menlo, monospace; font-size: 16px; fill: #1e2228; }
+      .h { font-size: 30px; font-weight: 700; }
+      .box { fill: #ffffff; stroke: #9ca3af; stroke-width: 2; rx: 12; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#f6f7f9"/>
+  <text x="40" y="58" font-size="34" font-weight="700" fill="#1e2228">FastAPI native MCP (app.mcp) — one function, two entrances</text>
+  <text x="40" y="88" class="s">FastAPI 0.170.4 · fastmcp-slim 4.2.12 · Streamable HTTP (stateless) · JWT HS256</text>
+
+  <!-- ================= BEFORE ================= -->
+  <rect x="40" y="110" width="740" height="860" rx="18" fill="#fff5f5" stroke="#c82828" stroke-width="3"/>
+  <text x="70" y="155" class="h" fill="#c82828">BEFORE — app_vulnerable</text>
+
+  <rect class="box" x="70" y="180" width="300" height="70"/>
+  <text x="220" y="212" class="t" text-anchor="middle">REST client</text>
+  <text x="220" y="236" class="s" text-anchor="middle">GET /customers/bob/orders/2002</text>
+  <rect class="box" x="450" y="180" width="300" height="70"/>
+  <text x="600" y="212" class="t" text-anchor="middle">MCP client / AI agent / attacker</text>
+  <text x="600" y="236" class="s" text-anchor="middle">POST /mcp  tools/call</text>
+
+  <rect x="70" y="310" width="300" height="90" rx="12" fill="#eefaf2" stroke="#188048" stroke-width="2"/>
+  <text x="220" y="342" class="t" text-anchor="middle">Global dependency</text>
+  <text x="220" y="366" class="c" text-anchor="middle">FastAPI(dependencies=</text>
+  <text x="220" y="386" class="c" text-anchor="middle">[Depends(require_owner)])</text>
+  <rect x="450" y="310" width="300" height="90" rx="12" fill="#ffecec" stroke="#c82828" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="600" y="338" class="c" text-anchor="middle">mcp = app.mcp()</text>
+  <text x="600" y="364" class="t" text-anchor="middle" fill="#c82828" font-weight="700">no auth (default)</text>
+  <text x="600" y="388" class="s" text-anchor="middle" fill="#c82828">FastAPI dependencies do NOT run here</text>
+
+  <line x1="220" y1="250" x2="220" y2="306" stroke="#4b5563" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="600" y1="250" x2="600" y2="306" stroke="#c82828" stroke-width="2.5" marker-end="url(#arrR)"/>
+  <text x="232" y="285" class="s" fill="#188048" font-weight="700">401 without token</text>
+  <text x="612" y="285" class="s" fill="#c82828" font-weight="700">passes without token</text>
+
+  <!-- dependency does not apply to MCP -->
+  <line x1="370" y1="355" x2="446" y2="355" stroke="#c82828" stroke-width="2" stroke-dasharray="4 4"/>
+  <text x="392" y="346" font-size="26" font-weight="700" fill="#c82828">✕</text>
+
+  <rect class="box" x="70" y="460" width="680" height="110"/>
+  <text x="410" y="492" class="t" text-anchor="middle">Same Python function, stacked decorators</text>
+  <text x="410" y="520" class="c" text-anchor="middle">@mcp.tool  @app.get("/customers/{customer_id}/orders/{order_id}")</text>
+  <text x="410" y="548" class="c" text-anchor="middle" fill="#c82828">get_customer_order(customer_id, order_id)  ← identity from argument</text>
+  <line x1="220" y1="400" x2="220" y2="456" stroke="#4b5563" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="600" y1="400" x2="600" y2="456" stroke="#c82828" stroke-width="2.5" marker-end="url(#arrR)"/>
+
+  <rect class="box" x="70" y="610" width="680" height="70"/>
+  <text x="410" y="642" class="t" text-anchor="middle">OrderService  (owner-scoped; foreign id = not found)</text>
+  <text x="410" y="664" class="s" text-anchor="middle">trusts the owner it is given</text>
+  <rect class="box" x="70" y="720" width="680" height="60"/>
+  <text x="410" y="757" class="t" text-anchor="middle">OrderRepository (Protocol) → InMemory  ·  alice / bob</text>
+  <line x1="410" y1="570" x2="410" y2="606" stroke="#4b5563" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="410" y1="680" x2="410" y2="716" stroke="#4b5563" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="70" y="815" width="680" height="120" rx="12" fill="#c82828"/>
+  <text x="410" y="860" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">REST 401  vs  MCP 200</text>
+  <text x="410" y="900" font-size="20" fill="#fff" text-anchor="middle">No token, yet bob's "Prescription glasses" order leaks</text>
+
+  <!-- ================= AFTER ================= -->
+  <rect x="820" y="110" width="740" height="860" rx="18" fill="#f2fbf5" stroke="#188048" stroke-width="3"/>
+  <text x="850" y="155" class="h" fill="#188048">AFTER — app_secure</text>
+
+  <rect class="box" x="850" y="180" width="300" height="70"/>
+  <text x="1000" y="212" class="t" text-anchor="middle">REST client</text>
+  <text x="1000" y="236" class="s" text-anchor="middle">GET /me/orders/{id}  + Bearer</text>
+  <rect class="box" x="1230" y="180" width="300" height="70"/>
+  <text x="1380" y="212" class="t" text-anchor="middle">MCP client / AI agent</text>
+  <text x="1380" y="236" class="s" text-anchor="middle">POST /mcp  + Bearer</text>
+
+  <rect x="850" y="310" width="300" height="90" rx="12" fill="#eefaf2" stroke="#188048" stroke-width="2"/>
+  <text x="1000" y="342" class="t" text-anchor="middle">REST dependency</text>
+  <text x="1000" y="372" class="c" text-anchor="middle">Depends(rest_user)</text>
+  <text x="1000" y="392" class="s" text-anchor="middle">PyJWT: sig · alg · iss · aud · exp</text>
+  <rect x="1230" y="310" width="300" height="90" rx="12" fill="#eefaf2" stroke="#188048" stroke-width="2"/>
+  <text x="1380" y="345" class="c" text-anchor="middle">app.mcp(auth=JWTVerifier(</text>
+  <text x="1380" y="367" class="c" text-anchor="middle">HS256, issuer, audience))</text>
+  <text x="1380" y="392" class="s" text-anchor="middle">401 + WWW-Authenticate: Bearer</text>
+
+  <line x1="1000" y1="250" x2="1000" y2="306" stroke="#188048" stroke-width="2.5" marker-end="url(#arrG)"/>
+  <line x1="1380" y1="250" x2="1380" y2="306" stroke="#188048" stroke-width="2.5" marker-end="url(#arrG)"/>
+  <text x="1190" y="285" class="s" fill="#188048" font-weight="700" text-anchor="middle">same JWT accepted at both entrances</text>
+
+  <rect class="box" x="850" y="460" width="680" height="110"/>
+  <text x="1190" y="492" class="t" text-anchor="middle">Same Python function, identity from the verified token</text>
+  <text x="1190" y="520" class="c" text-anchor="middle">CurrentUser = Annotated[UserId, Depends(rest_user), TokenClaim("sub")]</text>
+  <text x="1190" y="548" class="c" text-anchor="middle" fill="#188048">@mcp.tool @app.get("/me/orders/{order_id}")  get_my_order(order_id, user)</text>
+  <line x1="1000" y1="400" x2="1000" y2="456" stroke="#188048" stroke-width="2.5" marker-end="url(#arrG)"/>
+  <line x1="1380" y1="400" x2="1380" y2="456" stroke="#188048" stroke-width="2.5" marker-end="url(#arrG)"/>
+
+  <rect class="box" x="850" y="610" width="680" height="70"/>
+  <text x="1190" y="642" class="t" text-anchor="middle">OrderService  (owner-scoped; foreign id = not found)</text>
+  <text x="1190" y="664" class="s" text-anchor="middle">owner = token "sub", never a tool argument</text>
+  <rect class="box" x="850" y="720" width="680" height="60"/>
+  <text x="1190" y="757" class="t" text-anchor="middle">OrderRepository (Protocol) → InMemory  ·  alice / bob</text>
+  <line x1="1190" y1="570" x2="1190" y2="606" stroke="#4b5563" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="1190" y1="680" x2="1190" y2="716" stroke="#4b5563" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="850" y="815" width="680" height="120" rx="12" fill="#188048"/>
+  <text x="1190" y="860" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">REST 401  ·  MCP 401  ·  alg=none 401</text>
+  <text x="1190" y="900" font-size="20" fill="#fff" text-anchor="middle">alice gets only her own orders; bob's id → "not found"</text>
+</svg>

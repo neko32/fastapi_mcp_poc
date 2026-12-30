@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>order-mcp-poc 依存ライブラリ一覧</title>
+<style>
+  body { font-family: "Segoe UI", "Hiragino Sans", "Yu Gothic UI", sans-serif; margin: 2rem auto; max-width: 980px; color: #1e2228; line-height: 1.6; padding: 0 1rem; }
+  h1 { font-size: 1.6rem; margin-bottom: .2rem; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; border-bottom: 2px solid #e5e7eb; padding-bottom: .3rem; }
+  .meta { color: #5f6670; font-size: .9rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+  th { background: #f6f7f9; }
+  td:nth-child(2) { font-family: Consolas, Menlo, monospace; white-space: nowrap; }
+  .tag { display: inline-block; font-size: .75rem; padding: 0 .45rem; border-radius: 4px; background: #eef2ff; color: #3730a3; margin-left: .3rem; }
+  .note { background: #fff8e6; border-left: 4px solid #e0a800; padding: .6rem .9rem; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>依存ライブラリ一覧</h1>
+<p class="meta">uv.lock（全119パッケージ）から主要なものを抜粋。確認日: 2026-12-30。pip-audit の結果: 既知の脆弱性なし。</p>
+
+<p class="note">このプロジェクトにフロントエンドはありません。バックエンド（FastAPI アプリ）と開発ツールの依存だけです。</p>
+
+<h2>バックエンド（実行時、直接依存）</h2>
+<table>
+<tr><th>ライブラリ</th><th>バージョン</th><th>説明</th></tr>
+<tr><td>fastapi <span class="tag">[standard,mcp]</span></td><td>0.170.4</td><td>Web フレームワーク。0.169.0 で <code>app.mcp()</code> によるネイティブ MCP サポートが追加された</td></tr>
+<tr><td>pyjwt</td><td>2.15.1</td><td>REST 側での JWT（HS256）の発行と検証</td></tr>
+<tr><td>pydantic-settings</td><td>2.16.4</td><td><code>ORDER_POC_*</code> 環境変数と <code>.env</code> から設定を読み込む</td></tr>
+</table>
+
+<h2>バックエンド（実行時、主な間接依存）</h2>
+<table>
+<tr><th>ライブラリ</th><th>バージョン</th><th>説明</th></tr>
+<tr><td>fastmcp-slim</td><td>4.2.12</td><td>FastAPI の <code>mcp</code> extra が入れる FastMCP。ツール登録、<code>JWTVerifier</code>、<code>TokenClaim</code> を提供</td></tr>
+<tr><td>mcp</td><td>2.4.1</td><td>Model Context Protocol の公式 Python SDK（JSON-RPC、Streamable HTTP）</td></tr>
+<tr><td>pydantic</td><td>2.14.4</td><td>データ検証。<code>UserId</code> / <code>OrderId</code> / <code>Order</code> の型と制約</td></tr>
+<tr><td>starlette</td><td>1.11.2</td><td>FastAPI の土台になっている ASGI ツールキット</td></tr>
+<tr><td>uvicorn</td><td>0.58.0</td><td>ASGI サーバー（<code>fastapi[standard]</code> に含まれる）</td></tr>
+<tr><td>sse-starlette</td><td>5.0.0</td><td>MCP の <code>text/event-stream</code> 応答</td></tr>
+<tr><td>httpx</td><td>0.29.0</td><td>HTTP クライアント。攻撃スクリプト、統合テスト、FastMCP Client で使う</td></tr>
+</table>
+
+<h2>開発・テスト</h2>
+<table>
+<tr><th>ライブラリ</th><th>バージョン</th><th>説明</th></tr>
+<tr><td>pytest</td><td>9.2.0</td><td>テストランナー</td></tr>
+<tr><td>pytest-asyncio</td><td>1.5.0</td><td>async テスト（FastMCP Client）</td></tr>
+<tr><td>pytest-cov / coverage</td><td>7.1.0 / 7.18.1</td><td>カバレッジの計測。90% 未満で失敗。HTML は <code>docs/coverage/</code></td></tr>
+<tr><td>ruff</td><td>0.17.8</td><td>リンターとフォーマッター</td></tr>
+<tr><td>pip-audit</td><td>2.10.1</td><td>依存パッケージの既知の脆弱性を検査</td></tr>
+</table>
+
+<h2>補助ツール（プロジェクトの依存には含めない）</h2>
+<table>
+<tr><th>ツール</th><th>バージョン</th><th>説明</th></tr>
+<tr><td>Pillow</td><td>13.0.0</td><td>投稿用画像の合成のみ（<code>uv run --with pillow</code>）。CVE-2026-137940（ImageMath の整数除算）は、自前の PNG を合成するだけで ImageMath を使わないため影響なし</td></tr>
+<tr><td>Burp Suite Community</td><td>2026.10.1</td><td>侵入テスト（Proxy / Repeater）</td></tr>
+<tr><td>Burp MCP Server 拡張</td><td>1.1.2</td><td>Claude Code から Burp を操作する（設定の編集は無効、HTTP 送信は承認制）</td></tr>
+</table>
+</body>
+</html>

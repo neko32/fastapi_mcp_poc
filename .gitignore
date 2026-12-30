@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- project specific
+CLAUDE.local.md
+.claude/
+.ruff_cache/
+linkedin-post-draft.md

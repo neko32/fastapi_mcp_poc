@@ -1,0 +1,66 @@
+[project]
+name = "order-mcp-poc"
+version = "0.1.0"
+description = "POC: FastAPI native MCP support (app.mcp) and the auth pitfall where FastAPI dependencies do not protect MCP tools"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "neko64" }]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi[mcp,standard]>=0.170.4",
+    "pydantic-settings>=2.16.4",
+    "pyjwt>=2.15.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pip-audit>=2.10.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+]
+
+# ---------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "integration: starts a real uvicorn server and talks HTTP (slower)",
+    "security: attack scenarios (expected to succeed on the vulnerable app, fail on the secure app)",
+]
+addopts = "-ra --strict-markers"
+
+# ---------------------------------------------------------------- coverage
+[tool.coverage.run]
+source = ["order_mcp_poc", "attacks"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 90
+exclude_also = ["if __name__ == .__main__.:"]
+
+[tool.coverage.html]
+directory = "docs/coverage"
+
+# ---------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "B", "UP", "S", "N", "SIM", "RUF", "PL", "PT", "ASYNC", "ANN", "BLE",
+]
+ignore = ["PLR2004"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "ANN", "PLR0913"]
+"attacks/**" = ["S105", "S106", "T201"]
+"scripts/**" = ["PLR0913", "PLR0917", "T201"]
